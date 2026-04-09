@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HypatiaMUN 2027 — Delegate Manual</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1410;
+    --parchment: #f8f4ed;
+    --warm-white: #fdfaf5;
+    --gold: #c9a84c;
+    --gold-light: #e8d08a;
+    --rust: #b34a2e;
+    --deep-blue: #1c2e4a;
+    --slate: #2a3f5f;
+    --muted: #7a6e62;
+    --rule: #d4c9b8;
+    --section-bg: #f2ede4;
+    --highlight: #fffbf0;
+    --green-bg: #edf7ee;
+    --green-fg: #276629;
+    --red-bg: #fdf0ed;
+    --red-fg: #9e2a12;
+    --blue-bg: #edf2fb;
+    --blue-fg: #1a3a6b;
+  }
+ 
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    font-size: 15.5px;
+    line-height: 1.8;
+  }
+ 
+  /* ─── SIDE NAV ─── */
+  .sidenav {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    width: 230px;
+    background: var(--deep-blue);
+    overflow-y: auto;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 40px;
+  }
+  .sidenav-brand {
+    padding: 28px 22px 22px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    margin-bottom: 12px;
+  }
+  .sidenav-brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+  .sidenav-brand-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: rgba(248,244,237,0.35);
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+  .nav-group-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.5);
+    padding: 14px 22px 5px;
+  }
+  .nav-item {
+    display: block;
+    padding: 7px 22px;
+    font-size: 12.5px;
+    color: rgba(248,244,237,0.6);
+    text-decoration: none;
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+    line-height: 1.4;
+  }
+  .nav-item:hover { color: var(--gold-light); background: rgba(255,255,255,0.04); border-left-color: rgba(201,168,76,0.4); }
+  .nav-item.active { color: var(--warm-white); border-left-color: var(--gold); background: rgba(201,168,76,0.1); }
+ 
+  @media (max-width: 860px) { .sidenav { display: none; } .page-wrap { margin-left: 0 !important; } }
+ 
+  .page-wrap { margin-left: 230px; }
+ 
+  /* ─── COVER ─── */
+  .cover {
+    background: var(--deep-blue);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 20%, rgba(201,168,76,0.13) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(28,46,74,0.8) 0%, transparent 60%);
+  }
+  .cover-eyebrow {
+    position: relative;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    opacity: 0.9;
+  }
+  .cover-title {
+    position: relative;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(64px, 10vw, 108px);
+    font-weight: 700;
+    line-height: 0.95;
+    color: var(--warm-white);
+    letter-spacing: -2px;
+    margin-bottom: 6px;
+  }
+  .cover-title em { color: var(--gold); font-style: normal; }
+  .cover-subtitle {
+    position: relative;
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 6px;
+    color: var(--gold-light);
+    margin-bottom: 36px;
+    opacity: 0.85;
+  }
+  .cover-divider {
+    position: relative;
+    width: 80px; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 0 auto 28px;
+  }
+  .cover-quote {
+    position: relative;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 21px;
+    font-weight: 300;
+    color: rgba(248,244,237,0.65);
+    margin-bottom: 10px;
+    max-width: 500px;
+  }
+  .cover-attribution {
+    position: relative;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-bottom: 40px;
+  }
+  .cover-pills {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .cover-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(248,244,237,0.45);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 6px 14px;
+    border-radius: 20px;
+  }
+  .cover-footer {
+    position: absolute;
+    bottom: 32px;
+    left: 0; right: 0;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(248,244,237,0.25);
+    text-transform: uppercase;
+  }
+ 
+  /* ─── WELCOME LETTER ─── */
+  .letter-page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 80px 48px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .letter-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 36px;
+  }
+  .letter-seal {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+    background: rgba(201,168,76,0.06);
+  }
+  .letter-from { display: flex; flex-direction: column; gap: 3px; }
+  .letter-from-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--deep-blue);
+  }
+  .letter-from-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .letter-body p { margin-bottom: 18px; color: #2e2720; font-size: 15.5px; }
+  .letter-sig {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+  }
+  .letter-sig-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--deep-blue);
+  }
+  .letter-sig-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+ 
+  /* ─── TOC ─── */
+  .toc-page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 72px 48px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .toc-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+  }
+  .toc-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--deep-blue);
+    margin-bottom: 44px;
+  }
+  .toc-group { margin-bottom: 32px; }
+  .toc-group-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .toc-item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px dashed rgba(212,201,184,0.5);
+    text-decoration: none;
+    color: inherit;
+  }
+  .toc-item:hover .toc-item-name { color: var(--rust); }
+  .toc-item-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    min-width: 24px;
+    font-weight: 500;
+  }
+  .toc-item-name { font-weight: 500; font-size: 14px; color: var(--ink); }
+ 
+  /* ─── SECTIONS ─── */
+  .section {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 72px 48px;
+    border-bottom: 1px solid var(--rule);
+  }
+  @media (max-width: 640px) {
+    .section, .letter-page, .toc-page { padding: 48px 20px; }
+  }
+ 
+  /* ─── SECTION HEADER ─── */
+  .section-header { margin-bottom: 40px; padding-bottom: 24px; border-bottom: 2px solid var(--gold); }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4.5vw, 46px);
+    font-weight: 700;
+    color: var(--deep-blue);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .section-lead {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.55;
+    max-width: 560px;
+  }
+ 
+  /* ─── TYPOGRAPHY ─── */
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--deep-blue);
+    margin: 44px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  h3 {
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--rust);
+    font-weight: 600;
+    margin: 28px 0 10px;
+  }
+  p { margin-bottom: 16px; color: #2c2318; line-height: 1.8; }
+  strong { color: var(--ink); font-weight: 600; }
+  em { font-style: italic; }
+ 
+  /* ─── CALLOUTS ─── */
+  .box {
+    border-radius: 0 8px 8px 0;
+    padding: 18px 22px;
+    margin: 24px 0;
+    border-left: 4px solid;
+  }
+  .box-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 7px;
+  }
+  .box p, .box li { font-size: 14px; margin: 0; line-height: 1.7; }
+  .box ul { list-style: none; }
+  .box ul li { padding: 3px 0; padding-left: 16px; position: relative; }
+  .box ul li::before { content: '·'; position: absolute; left: 0; font-weight: 700; }
+ 
+  .box-gold { background: var(--highlight); border-color: var(--gold); }
+  .box-gold .box-label { color: var(--gold); }
+  .box-gold ul li::before { color: var(--gold); }
+ 
+  .box-blue { background: var(--blue-bg); border-color: var(--blue-fg); }
+  .box-blue .box-label { color: var(--blue-fg); }
+  .box-blue ul li::before { color: var(--blue-fg); }
+ 
+  .box-green { background: var(--green-bg); border-color: var(--green-fg); }
+  .box-green .box-label { color: var(--green-fg); }
+  .box-green ul li::before { color: var(--green-fg); }
+ 
+  .box-red { background: var(--red-bg); border-color: var(--red-fg); }
+  .box-red .box-label { color: var(--red-fg); }
+  .box-red ul li::before { color: var(--red-fg); }
+ 
+  /* ─── STEPS ─── */
+  .steps { list-style: none; margin: 20px 0; counter-reset: s; }
+  .steps li {
+    counter-increment: s;
+    display: flex;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: flex-start;
+  }
+  .steps li:last-child { border-bottom: none; }
+  .steps li::before {
+    content: counter(s);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--gold);
+    opacity: 0.65;
+    line-height: 1;
+    min-width: 28px;
+    flex-shrink: 0;
+  }
+  .step-body h4 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--deep-blue);
+    margin-bottom: 5px;
+  }
+  .step-body p { margin: 0; font-size: 14px; color: #4a3f35; }
+ 
+  /* ─── BULLET LIST ─── */
+  .blist { list-style: none; margin: 14px 0; }
+  .blist li {
+    padding: 7px 0 7px 20px;
+    border-bottom: 1px solid rgba(212,201,184,0.45);
+    font-size: 14.5px;
+    position: relative;
+    color: #2e2720;
+  }
+  .blist li:last-child { border-bottom: none; }
+  .blist li::before { content: '→'; position: absolute; left: 0; color: var(--gold); font-size: 13px; top: 9px; }
+ 
+  /* ─── CHECKLIST ─── */
+  .chklist { list-style: none; margin: 14px 0; }
+  .chklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(212,201,184,0.45);
+    font-size: 14.5px;
+  }
+  .chklist li:last-child { border-bottom: none; }
+  .chklist li::before {
+    content: '';
+    width: 17px; height: 17px;
+    border: 2px solid var(--gold);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+ 
+  /* ─── TWO COLUMN ─── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+ 
+  /* ─── CARD ─── */
+  .card {
+    background: var(--warm-white);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 18px 20px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: var(--gold); }
+  .card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .card-title { font-weight: 700; font-size: 14px; color: var(--deep-blue); margin-bottom: 6px; }
+  .card-body { font-size: 13px; color: #4a3f35; line-height: 1.6; }
+ 
+  /* ─── DEBATE PHASE ─── */
+  .phase-list { margin: 20px 0; }
+  .phase {
+    display: flex;
+    gap: 0;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+  }
+  .phase-letter {
+    background: var(--deep-blue);
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 700;
+    width: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .phase-content { padding: 14px 18px; background: var(--warm-white); flex: 1; }
+  .phase-name { font-weight: 700; font-size: 15px; color: var(--deep-blue); margin-bottom: 4px; }
+  .phase-desc { font-size: 13px; color: #4a3f35; line-height: 1.6; margin: 0; }
+ 
+  /* ─── PROCEDURE TABLE ─── */
+  .ptable { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13.5px; }
+  .ptable th {
+    background: var(--deep-blue);
+    color: var(--parchment);
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .ptable td { padding: 10px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.55; }
+  .ptable tr:nth-child(even) td { background: var(--section-bg); }
+  .ptable td strong { font-size: 13.5px; }
+  .badge-yes { font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 700; color: var(--green-fg); }
+  .badge-no  { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); }
+ 
+  /* ─── CLAUSE WORDS ─── */
+  .clause-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 16px 0; }
+  @media (max-width: 560px) { .clause-grid { grid-template-columns: 1fr; } }
+  .clause-box {
+    background: var(--warm-white);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+  .clause-box-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .clause-word { font-size: 13px; color: #2e2720; padding: 3px 0; font-style: italic; }
+ 
+  /* ─── SAMPLE RESOLUTION ─── */
+  .resolution-block {
+    background: var(--warm-white);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 20px 0;
+  }
+  .resolution-header {
+    background: var(--deep-blue);
+    color: var(--parchment);
+    padding: 14px 22px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .resolution-body { padding: 22px; }
+  .resolution-meta { margin-bottom: 18px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+  .resolution-meta p { font-size: 13.5px; margin: 3px 0; }
+  .resolution-meta span { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); margin-right: 8px; }
+  .resolution-clauses { font-size: 13.5px; line-height: 1.8; }
+  .preamb { color: #4a3f35; padding: 4px 0; }
+  .preamb em { color: var(--deep-blue); font-style: italic; font-weight: 600; }
+  .operative { padding: 5px 0 5px 24px; position: relative; }
+  .operative::before { content: attr(data-n) '.'; position: absolute; left: 0; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gold); font-weight: 500; top: 7px; }
+  .operative em { font-style: normal; font-weight: 700; color: var(--rust); }
+  .operative sub-clause { display: block; padding-left: 24px; color: #5a4f45; font-size: 13px; }
+ 
+  /* ─── SPEECH SAMPLE ─── */
+  .speech-block {
+    background: var(--warm-white);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 20px 0;
+  }
+  .speech-header {
+    background: var(--slate);
+    padding: 11px 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .speech-dot {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.3} }
+  .speech-body { padding: 20px 22px; font-size: 14.5px; line-height: 1.75; color: #2c2318; font-style: italic; }
+  .speech-body .tag { font-style: normal; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1px; color: var(--gold); background: rgba(201,168,76,0.1); padding: 2px 7px; border-radius: 4px; margin: 0 2px; vertical-align: middle; }
+ 
+  /* ─── DO / DON'T ─── */
+  .do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0; }
+  @media (max-width: 560px) { .do-dont { grid-template-columns: 1fr; } }
+  .do-block { background: var(--green-bg); border: 1px solid rgba(39,102,41,0.2); border-radius: 8px; padding: 18px 20px; }
+  .dont-block { background: var(--red-bg); border: 1px solid rgba(158,42,18,0.2); border-radius: 8px; padding: 18px 20px; }
+  .do-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--green-fg); font-weight: 700; margin-bottom: 12px; }
+  .dont-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--red-fg); font-weight: 700; margin-bottom: 12px; }
+  .do-block li, .dont-block li { font-size: 13.5px; padding: 4px 0; color: #2c2318; }
+ 
+  /* ─── COMMITTEE TABLE ─── */
+  .comm-item {
+    background: var(--warm-white);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .comm-num { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: var(--gold); opacity: 0.7; min-width: 30px; line-height: 1.2; }
+  .comm-body { flex: 1; }
+  .comm-name { font-weight: 700; font-size: 14.5px; color: var(--deep-blue); margin-bottom: 3px; }
+  .comm-topic { font-size: 13px; color: var(--muted); font-style: italic; margin-bottom: 4px; }
+  .lbadge { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; padding: 3px 9px; border-radius: 20px; font-weight: 500; white-space: nowrap; margin-left: auto; flex-shrink: 0; }
+  .lb-beg { background: #e8f5e9; color: #276629; }
+  .lb-int { background: #fff3e0; color: #bf360c; }
+  .lb-adv { background: #fce4ec; color: #880e4f; }
+  .lb-exp { background: #ede7f6; color: #4527a0; }
+  .lb-ple { background: #e3f2fd; color: #0d47a1; }
+ 
+  /* ─── DIVIDER ─── */
+  .ch-div { height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+ 
+  /* ─── FOOTER ─── */
+  .footer {
+    background: var(--deep-blue);
+    text-align: center;
+    padding: 44px 40px;
+  }
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+  }
+  .footer-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(248,244,237,0.3);
+  }
+</style>
+</head>
+<body>
+ 
+<!-- ═══ SIDE NAV ═══ -->
+<nav class="sidenav">
+  <div class="sidenav-brand">
+    <div class="sidenav-brand-name">HypatiaMUN</div>
+    <div class="sidenav-brand-sub">Delegate Manual · 2027</div>
+  </div>
+  <a class="nav-item" href="#welcome">Welcome Letter</a>
+  <div class="nav-group-label">Getting Started</div>
+  <a class="nav-item" href="#what-is-mun">What Is MUN?</a>
+  <a class="nav-item" href="#why-participate">Why Participate?</a>
+  <a class="nav-item" href="#your-committees">Your Committees</a>
+  <div class="nav-group-label">Preparation</div>
+  <a class="nav-item" href="#before-conference">Before the Conference</a>
+  <a class="nav-item" href="#policy-statement">Policy Statement</a>
+  <a class="nav-item" href="#resolution">Draft Resolution</a>
+  <div class="nav-group-label">At the Conference</div>
+  <a class="nav-item" href="#conference-flow">How the Conference Works</a>
+  <a class="nav-item" href="#lobbying">Lobbying</a>
+  <a class="nav-item" href="#debate">Debate</a>
+  <a class="nav-item" href="#rop">Rules of Procedure</a>
+  <a class="nav-item" href="#amendments">Amendments & Voting</a>
+  <div class="nav-group-label">Skills</div>
+  <a class="nav-item" href="#speeches">How to Give Speeches</a>
+  <a class="nav-item" href="#tips">Tips & Common Mistakes</a>
+  <a class="nav-item" href="#conduct">Conference Conduct</a>
+</nav>
+ 
+<div class="page-wrap">
+ 
+<!-- ═══ COVER ═══ -->
+<section class="cover">
+  <div class="cover-eyebrow">Official Delegate Manual</div>
+  <h1 class="cover-title">Hypatia<em>MUN</em></h1>
+  <div class="cover-subtitle">2 0 2 7</div>
+  <div class="cover-divider"></div>
+  <p class="cover-quote">«Εν οίδα ότι ουδέν οίδα»</p>
+  <div class="cover-attribution">— Socrates · The intellectual foundation of this conference</div>
+  <div class="cover-pills">
+    <span class="cover-pill">Melissia, Greece</span>
+    <span class="cover-pill">April 2027</span>
+    <span class="cover-pill">250 Delegates</span>
+    <span class="cover-pill">9 Committees</span>
+    <span class="cover-pill">Paperless Conference</span>
+    <span class="cover-pill">AI Usage Prohibited</span>
+  </div>
+  <div class="cover-footer">hypatiamun.conf@gmail.com &nbsp;·&nbsp; Reclaiming Reason: Navigating a Divided World</div>
+</section>
+ 
+<!-- ═══ WELCOME LETTER ═══ -->
+<div class="letter-page" id="welcome">
+  <div class="letter-header">
+    <div class="letter-seal">H</div>
+    <div class="letter-from">
+      <div class="letter-from-title">Welcome to HypatiaMUN</div>
+      <div class="letter-from-sub">A letter from the Secretariat</div>
+    </div>
+  </div>
+  <div class="letter-body">
+    <p>Dear Delegates,</p>
+    <p>Welcome to HypatiaMUN 
+ a conference not only based on diplomacy but on the idea that reason, dialogue, and the willingness to listen to someone who disagrees with you are not signs of weakness. They are, in fact, the hardest and most important things a person can practice. 
+
+We named this conference after Hypatia of Alexandria — a philosopher and mathematician who lived during the 4th and 5th centuries AD. She was one of the most intellectually accomplished people of her time. She was also killed by a mob in 415 AD, with her death being one of the most memorable instances of the silencing of reason by political violence and fanaticism. Her story is not just the past. There is a cautionary tale here that transcends time. 
+
+It is thus in this light that the theme of HypatiaMUN — “Reclaiming Reason: Navigating a Divided World” – emerges. All topics, in all committees, tie in with this question: what happens when the lines of communication are cut, and how do we take them back? 
+
+Whether you are debating mental health policy in the WHO, collective security in NATO, or the literal political collapse of Alexandria in 415 AD in the Historical Crisis Committee, you are exploring that question from a different angle. 
+
+This manual is your one-stop guide to the conference — from how to research your country’s position, to how to give a speech, to how the whole voting process works. It is important to read it carefully. Preparation is the single greatest determinant of what one obtains out of this experience. 
+
+We look forward to welcoming you to Melissia in April 2027. Come ready to argue your points with respect and critical thinking and, if possible, change your mind at least once. </p>
+  </div>
+  <div class="letter-sig">
+    <div class="letter-sig-name">For the HypatiaMUN Secretariat and the Organizing Team</div>
+    <div class="letter-sig-role">President and Vice President of the GA Kourkoutas Charalampos and Diamantenia Galanopoulou</div>
+  </div>
+</div>
+ 
+<div class="ch-div"></div>
+ 
+<!-- ═══ TOC ═══ -->
+<div class="toc-page">
+  <div class="toc-eyebrow">Contents</div>
+  <div class="toc-heading">What's in This Manual</div>
+ 
+  <div class="toc-group">
+    <div class="toc-group-label">Getting Started</div>
+    <a class="toc-item" href="#what-is-mun"><span class="toc-item-num">01</span><span class="toc-item-name">What Is Model United Nations?</span></a>
+    <a class="toc-item" href="#why-participate"><span class="toc-item-num">02</span><span class="toc-item-name">Why Participate?</span></a>
+    <a class="toc-item" href="#your-committees"><span class="toc-item-num">03</span><span class="toc-item-name">Your Committees at HypatiaMUN 2027</span></a>
+  </div>
+ 
+  <div class="toc-group">
+    <div class="toc-group-label">Before the Conference</div>
+    <a class="toc-item" href="#before-conference"><span class="toc-item-num">04</span><span class="toc-item-name">How to Prepare — Step by Step</span></a>
+    <a class="toc-item" href="#policy-statement"><span class="toc-item-num">05</span><span class="toc-item-name">Writing Your Policy Statement</span></a>
+    <a class="toc-item" href="#resolution"><span class="toc-item-num">06</span><span class="toc-item-name">Writing a Draft Resolution</span></a>
+  </div>
+ 
+  <div class="toc-group">
+    <div class="toc-group-label">At the Conference</div>
+    <a class="toc-item" href="#conference-flow"><span class="toc-item-num">07</span><span class="toc-item-name">How the Conference Flows</span></a>
+    <a class="toc-item" href="#lobbying"><span class="toc-item-num">08</span><span class="toc-item-name">Lobbying — The Heart of MUN</span></a>
+    <a class="toc-item" href="#debate"><span class="toc-item-num">09</span><span class="toc-item-name">Formal Debate</span></a>
+    <a class="toc-item" href="#rop"><span class="toc-item-num">10</span><span class="toc-item-name">Rules of Procedure — Full Reference</span></a>
+    <a class="toc-item" href="#amendments"><span class="toc-item-num">11</span><span class="toc-item-name">Amendments & Voting Procedure</span></a>
+  </div>
+ 
+  <div class="toc-group">
+    <div class="toc-group-label">Skills & Conduct</div>
+    <a class="toc-item" href="#speeches"><span class="toc-item-num">12</span><span class="toc-item-name">How to Give Good Speeches</span></a>
+    <a class="toc-item" href="#tips"><span class="toc-item-num">13</span><span class="toc-item-name">Tips, Tricks & Common Mistakes</span></a>
+    <a class="toc-item" href="#conduct"><span class="toc-item-num">14</span><span class="toc-item-name">Conference Conduct & Practical Info</span></a>
+  </div>
+</div>
+ 
+<div class="ch-div"></div>
+ 
+<!-- ═══ 01: WHAT IS MUN ═══ -->
+<div class="section" id="what-is-mun">
+  <div class="section-header">
+    <div class="section-num">Section 01</div>
+    <h1 class="section-title">What Is Model United Nations?</h1>
+    <p class="section-lead">A simulation of real-world diplomacy — where you represent a country, debate global issues, and try to find solutions that the international community can agree on.</p>
+  </div>
+ 
+  <p>Model United Nations — usually called <strong>MUN</strong> — is a simulation of the United Nations and similar international bodies. Students take on the roles of <strong>delegates</strong>: official representatives of real countries (or, in special committees, historical figures or institutions). Their job is to debate global issues, negotiate with other delegates, and collaborate on producing resolutions — formal documents that outline agreed solutions.</p>
+ 
+  <p>The key word is <em>simulate</em>. You are not speaking your own opinion. You are speaking the position of a country — even if that position is one you personally disagree with. This is one of the most valuable things MUN teaches: the ability to understand and articulate a perspective that is not your own, and to engage with it seriously.</p>
+ 
+  <div class="box box-gold">
+    <div class="box-label">In simple terms, MUN is about</div>
+    <ul>
+      <li><strong>Simulating</strong> — the real sessions of international committees like the UN General Assembly, WHO, ECOSOC, or NATO</li>
+      <li><strong>Advocating</strong> — for the interests and policy of your assigned country, not your personal views</li>
+      <li><strong>Cooperating</strong> — with other delegates to craft solutions to real, complex global problems</li>
+      <li><strong>Producing</strong> — a formal resolution document that reflects the committee's negotiated consensus</li>
+    </ul>
+  </div>
+ 
+  <h2>Your Assignment at HypatiaMUN</h2>
+  <p>At HypatiaMUN, you will be assigned:</p>
+  <div class="two-col">
+    <div class="card"><div class="card-label">A Committee</div><div class="card-title">e.g., WHO, ECOSOC, NATO</div><div class="card-body">Each committee has its own topic, its own rules of procedure, and its own Dais (Chair and Co-Chair) who run the sessions.</div></div>
+    <div class="card"><div class="card-label">A Country (or Role)</div><div class="card-title">e.g., Germany, Brazil, Egypt</div><div class="card-body">You represent this country for the entire conference. You speak in their name, defend their interests, and vote according to their policy — not your personal views.</div></div>
+    <div class="card"><div class="card-label">A Topic</div><div class="card-title">e.g., Mental health in displaced populations</div><div class="card-body">This is the global issue your committee will debate and try to address. Study Guides will be published on the website to help you understand it.</div></div>
+    <div class="card"><div class="card-label">A Goal</div><div class="card-title">Pass a Resolution</div><div class="card-body">Your committee's collective goal is to produce a resolution — a formal document outlining agreed actions — supported by a majority of delegates.</div></div>
+  </div>
+ 
+  <div class="box box-blue">
+    <div class="box-label">HypatiaMUN Special Note — The HCC</div>
+    <p>The Historical Crisis Committee (HCC) works differently from all other committees. Instead of representing a country, you represent a specific <strong>historical figure or faction</strong> from Alexandria in 415 AD. You might be an ally of the philosopher Hypatia, a supporter of the bishop Cyril, or a Roman official trying to hold the city together. This committee requires the most specialized preparation — but it is also the most intellectually unique experience at the conference.</p>
+  </div>
+</div>
+ 
+<div class="ch-div"></div>
+ 
+<!-- ═══ 02: WHY PARTICIPATE ═══ -->
+<div class="section" id="why-participate">
+  <div class="section-header">
+    <div class="section-num">Section 02</div>
+    <h1 class="section-title">Why Participate?</h1>
+    <p class="section-lead">What you actually get out of this — beyond the certificate.</p>
+  </div>
+ 
+  <p>MUN is genuinely difficult. It asks you to research unfamiliar topics, speak in public in a formal setting, negotiate with people you've never met, and produce a written document under time pressure. So why bother?</p>
+ 
+  <p>Because the skills you practice in MUN are not niche academic skills. They are the skills that matter everywhere — in university, in professional life, in any situation where you have to understand something complex, communicate it clearly, and convince other people to agree with you.</p>
+ 
+  <div class="two-col">
+    <div class="card"><div class="card-label">Skill 01</div><div class="card-title">Research & Critical Thinking</div><div class="card-body">You learn to go beyond the surface of an issue — to understand root causes, competing interests, and the limits of existing solutions.</div></div>
+    <div class="card"><div class="card-label">Skill 02</div><div class="card-title">Public Speaking</div><div class="card-body">Delivering a clear, timed speech to a room full of peers — and doing it under pressure — is a skill that most people find difficult. MUN forces you to practice it repeatedly.</div></div>
+    <div class="card"><div class="card-label">Skill 03</div><div class="card-title">Negotiation & Diplomacy</div><div class="card-body">How do you convince someone who genuinely disagrees with you? How do you find common ground without abandoning your core position? These are skills most people learn too late.</div></div>
+    <div class="card"><div class="card-label">Skill 04</div><div class="card-title">Perspective-Taking</div><div class="card-body">Representing a country whose position you may personally disagree with builds a crucial capacity: the ability to understand why someone thinks differently than you do.</div></div>
+  </div>
+ 
+  <div class="box box-gold">
+    <div class="box-label">Why HypatiaMUN specifically</div>
+    <p>This conference was built around a thesis: that dialogue — genuine, open, rigorous dialogue — is something that has to be actively protected. The topics were chosen to reflect the most pressing areas where that dialogue is breaking down in the world today. Coming here prepared means you'll leave having thought seriously about questions that matter.</p>
+  </div>
+</div>
+ 
+<div class="ch-div"></div>
+<!-- ═══ 03: COMMITTEES ═══ -->
+<div class="section" id="your-committees">
+  <div class="section-header">
+    <div class="section-num">Section 03</div>
+    <h1 class="section-title">Your Committees at HypatiaMUN 2027</h1>
+    <p class="section-lead">Nine committees, ranging from beginner-accessible to expert-level. Every topic connects to the conference theme.</p>
+  </div>
+ 
+  <p>Before diving into preparation, it helps to understand the landscape of the conference. Here are all nine committees, with their difficulty level and their topic at a glance.</p><h1 class="section-title">Committees & Topics</h1>
+    </div>
+
+    <div class="comm-item">
+      <div class="comm-name">WHO — World Health Organization</div>
+      <div class="comm-topic"><span>Topic 1</span> Mental Health as a Global Priority: Addressing the Psychological Legacy of International Crises</div>
+      <div class="comm-topic"><span>Topic 2</span> Strengthening Global Healthcare Infrastructure: Preparing for Future Zoonotic Pathogens</div>
+    </div>
+
+    <div class="comm-item">
+      <div class="comm-name">Environmental Committee</div>
+      <div class="comm-topic"><span>Topic 1</span> Climate Change as a Catalyst for Global Instability: Securing Equitable Access to Natural Resources</div>
+      <div class="comm-topic"><span>Topic 2</span> Mitigating the Impact of Microplastics on Marine Biodiversity and Coastal Economies</div>
+    </div>
+
+    <div class="comm-item">
+      <div class="comm-name">ECOSOC — Economic & Social Council</div>
+      <div class="comm-topic"><span>Topic 1</span> Economic Development vs. Social Stability: Reducing Global Inequalities in the Post-Digital Era</div>
+      <div class="comm-topic"><span>Topic 2</span> Integrating Circular Economy Models to Promote Sustainable Urbanization in Developing Nations</div>
+    </div>
+
+    <div class="comm-item">
+      <div class="comm-name">Conseil Économique et Social</div>
+        <div class="comm-topic"><span>Sujet 1</span> Développement économique vs stabilité sociale : Réduire les inégalités mondiales à l'ère post-numérique</div>
+        <div class="comm-topic"><span>Sujet 2</span> Intégrer des modèles d'économie circulaire pour promouvoir l'urbanisation durable dans les pays en développement</div>
+      </div>
+    </div>
+
+    <div class="comm-item">
+      <div class="comm-name">SOCHUM — Social, Humanitarian & Cultural Committee</div>
+      <div class="comm-topic"><span>Topic 1</span> Freedom of Thought and Academic Inquiry: Protecting Intellectual Rights in a Polarized World</div>
+      <div class="comm-topic"><span>Topic 2</span> Protecting the Rights of Indigenous Populations in the Face of Expanding Industrial Landscapes</div>
+    </div>
+
+    <div class="comm-item">
+      <div class="comm-name">SPECPOL — Special Political & Decolonization</div>
+      <div class="comm-topic"><span>Topic 1</span> Addressing Foreign Interference in Internal Political Affairs: Safeguarding State Sovereignty</div>
+      <div class="comm-topic"><span>Topic 2</span> Re-evaluating the Framework of Decolonization in the Context of Non-Self-Governing Territories in the 21st Century</div>
+    </div>
+
+    <div class="comm-item">
+      <div class="comm-name">Legal Committee</div>
+      <div class="comm-topic"><span>Topic 1</span> Balancing State Sovereignty and International Law in the Enforcement of Universal Human Rights</div>
+      <div class="comm-topic"><span>Topic 2</span> Developing International Legal Standards for the Use of Artificial Intelligence in Criminal Justice Systems</div>
+    </div>
+
+    <div class="comm-item">
+      <div class="comm-name">Special Committee: NATO</div>
+      <div class="comm-topic"></span> The Dilemma of Collective Security: Managing Internal Divisions and Strategic Cohesion in a Multipolar World</div>
+    </div>
+
+    <div class="comm-item">
+      <div class="comm-name">HCC — Historical Crisis Committee</div>
+      <div class="comm-topic"></span> The Collapse of Dialogue in Alexandria (415 AD): Political Power, Religious Fanaticism, and the Fate of Hypatia</div>
+    </div>
+
+<!-- ═══ 03: BEFORE THE CONFERENCE ═══ -->
+<div class="section" id="before-conference">
+  <div class="section-header">
+    <div class="section-num">Section 04</div>
+    <h1 class="section-title">How to Prepare — Step by Step</h1>
+    <p class="section-lead">How good your experience is at this conference correlates almost entirely with how well you prepared for it. This section tells you exactly what to do.</p>
+  </div>
+ 
+  <div class="box box-gold">
+    <div class="box-label">When to start</div>
+    <p>Begin your preparation <strong>at least two to three weeks before the conference</strong>. Trying to cram everything into the night before is a guaranteed way to feel lost in committee. MUN rewards delegates who show up knowing their material — not because they've memorized facts, but because they've genuinely thought about the issue.</p>
+  </div>
+ 
+  <ol class="steps">
+    <li>
+      <div class="step-body">
+        <h4>Read the Study Guide for your committee</h4>
+        <p>This is published on the HypatiaMUN website. It was written by your Chair and covers the topic's background, key concepts, guiding questions, and the international frameworks that already exist. Read it carefully. Annotate it. It tells you what the committee will actually be debating.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <h4>Build a Country Profile</h4>
+        <p>Before you can represent your country, you need to understand it. Research its government, its economy, its geography, its alliances, and its history. You are not just memorizing facts — you are building the perspective through which your country sees the world.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <h4>Find your country's position on the topic</h4>
+        <p>This is the core of your preparation. How does your country specifically think about the committee's topic? Has it signed relevant treaties? Does it have a strong national interest at stake? Has it spoken at the UN about this issue before? Find the official position and understand the reasoning behind it.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <h4>Research the topic itself — independently</h4>
+        <p>The Study Guide is a starting point. Go beyond it. Read recent news coverage, UN reports, academic summaries, and NGO briefings. Being aware of developments from the last 12 months makes your arguments sharper and harder to challenge.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <h4>Study what's been done internationally already</h4>
+        <p>Before you can propose solutions, you need to know what has already been tried. Look up relevant UN resolutions, international treaties, and past commitments by major actors. This prevents you from proposing something that already exists — and helps you argue why existing efforts have been insufficient.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <h4>Develop 3–5 concrete policy positions</h4>
+        <p>What does your country want the final resolution to say? Write down 3–5 specific operative clauses you'd want to see. These are the basis of your lobbying and your contribution to the Working Paper. Be specific — vague positions are easy to ignore in negotiations.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <h4>Write and practice your Policy Statement</h4>
+        <p>Your opening speech must be no longer than 60–90 seconds. Write it, time it, and practice delivering it out loud — not just in your head. Knowing your material is not the same as being able to articulate it clearly under pressure. See Section 05 for full guidance.</p>
+      </div>
+    </li>
+    <li>
+      <div class="step-body">
+        <h4>Learn the basic Rules of Procedure</h4>
+        <p>You don't need to memorize every rule before you arrive — your Chair will guide you through the process. But understanding the basics (how to request the floor, what a Point of Order is, how voting works) means you won't be confused when the session begins. Read Sections 10 and 11 of this manual.</p>
+      </div>
+    </li>
+  </ol>
+ 
+  <h2>What to Research — A Country Profile Guide</h2>
+  <p>When building your understanding of your assigned country, consider these questions:</p>
+  <div class="two-col">
+    <div>
+      <h3>Geography & Identity</h3>
+      <ul class="blist">
+        <li>What is the country's official name and location?</li>
+        <li>What are its size, population, and neighboring countries?</li>
+        <li>What is its capital, and what is it known for?</li>
+        <li>What languages are spoken, and what is the ethnic composition?</li>
+        <li>What form of government does it have?</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Economy & Resources</h3>
+      <ul class="blist">
+        <li>What is the country's GDP and economic level of development?</li>
+        <li>What are its major industries and natural resources?</li>
+        <li>Who are its main trade partners?</li>
+        <li>What does it import and export?</li>
+        <li>How does economic context affect its stance on the topic?</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Foreign Policy & Alliances</h3>
+      <ul class="blist">
+        <li>Who are its allies? Who are its rivals?</li>
+        <li>Is it a member of any relevant regional organizations?</li>
+        <li>What is its general orientation — Western-aligned, non-aligned, etc.?</li>
+        <li>How does it typically vote at the UN?</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Position on the Topic</h3>
+      <ul class="blist">
+        <li>Has the country signed treaties relevant to the committee topic?</li>
+        <li>Has it made formal statements at the UN on this issue?</li>
+        <li>Does the topic affect its citizens directly?</li>
+        <li>What does it stand to gain or lose from different resolutions?</li>
+      </ul>
+    </div>
+  </div>
+ 
+  <h2>Useful Research Links</h2>
+  <ul class="blist">
+    <li><strong>CIA World Factbook</strong> — cia.gov/the -world-factbook — country profiles, economy, geography</li>
+    <li><strong>UN Official Documents</strong> — un.org/en/documents — past resolutions and reports</li>
+    <li><strong>UN Treaty Collection</strong> — treaties.un.org — which countries have signed what</li>
+    <li><strong>US Department of State</strong> — state.gov — background on most countries' foreign policy</li>
+    <li><strong>UN Member States</strong> — un.org/depts/dhl/unms — official country info</li>
+    <li><strong>Best Delegate</strong> — bestdelegate.com/research — MUN-specific research guidance</li>
+    <li><strong>World Health Organization</strong> — who.int — for WHO committee delegates</li>
+    <li><strong>UN Environment Programme</strong> — unep.org — for Environmental Committee delegates</li>
+  </ul>
+</div>
+ 
+<div class="ch-div"></div>
+ 
+<!-- ═══ 04: POLICY STATEMENT ═══ -->
+<div class="section" id="policy-statement">
+  <div class="section-header">
+    <div class="section-num">Section 05</div>
+    <h1 class="section-title">Writing Your Policy Statement</h1>
+    <p class="section-lead">Your first speech in committee. 60 to 90 seconds. It sets the tone for everything that follows.</p>
+  </div>
+ 
+  <p>The <strong>Policy Statement</strong> is your opening speech — delivered at the beginning of the committee's General Speakers' List, before formal debate begins. It is your opportunity to clearly establish who you are (as a country), what you think about the topic, and what kind of resolution you'd support.</p>
+ 
+  <p>Think of it as your country's official statement to the committee: clear, direct, and grounded in real policy.</p>
+ 
+  <h2>What to Include</h2>
+  <ul class="blist">
+    <li><strong>Your country's current position on the topic</strong> — not vague; specific policies, laws, or stances it actually holds</li>
+    <li><strong>Relevant context</strong> — a key fact about your country's experience with or relationship to the issue</li>
+    <li><strong>What your country wants to see in the resolution</strong> — the broad direction of your proposed solutions</li>
+    <li><strong>References to real international frameworks</strong> — treaties your country has signed, UN bodies it engages with</li>
+  </ul>
+ 
+  <h2>Format & Timing</h2>
+  <div class="two-col">
+    <div class="card"><div class="card-label">Length</div><div class="card-title">Maximum 60–90 seconds</div><div class="card-body">Practice out loud and time yourself. Speak at a natural pace — not rushed. If you exceed the time, the Chair will stop you.</div></div>
+    <div class="card"><div class="card-label">Opening</div><div class="card-title">"Honourable Chair, Distinguished Delegates…"</div><div class="card-body">Always begin with this. It is the required formal opening of every speech at HypatiaMUN.</div></div>
+    <div class="card"><div class="card-label">Closing</div><div class="card-title">"Thank you. The delegation of [Country] yields the floor to the Chair."</div><div class="card-body">Always close with a yield. You may also yield to questions or to another delegate.</div></div>
+    <div class="card"><div class="card-label">Language</div><div class="card-title">Third person — never "I"</div><div class="card-body">Say "The delegation of [Country] believes…" — never "I think…" You are a country, not an individual.</div></div>
+  </div>
+ 
+  <h2>Sample Policy Statement</h2>
+  <p>The following is an example of how a well-structured Policy Statement sounds. Notice the specificity — references to real policy, actual numbers, and a clear position.</p>
+ 
+  <div class="speech-block">
+    <div class="speech-header"><div class="speech-dot"></div>Sample Policy Statement &nbsp;·&nbsp; Committee: SOCHUM &nbsp;·&nbsp; Country: Germany</div>
+    <div class="speech-body">
+      <span class="tag">Opening</span> Honourable Chair, Distinguished Delegates,<br><br>
+      The Federal Republic of Germany stands firmly committed to the principle that academic freedom is not a privilege — it is a prerequisite for functioning democracies. Germany's Basic Law, the Grundgesetz, enshrines the freedom of science and research as a fundamental right. Yet today, this right is under threat in dozens of member states, where scholars face censorship, surveillance, and persecution for their work.<br><br>
+      Germany has consistently supported the work of the UN Special Rapporteur on the Right to Education and has contributed to several UNESCO programs protecting researchers at risk. We call upon this committee to establish a binding framework that identifies clear criteria for state interference in academic institutions, and to create an international support mechanism for at-risk scholars.<br><br>
+      <span class="tag">Closing</span> Thank you. The delegation of Germany yields the floor to the Honourable Chair.
+    </div>
+  </div>
+ 
+  <div class="box box-green">
+    <div class="box-label">What makes this statement strong</div>
+    <ul>
+      <li>Opens with a clear, direct position — not vague supportive language</li>
+      <li>References a specific, real law (the Grundgesetz) and a real UN body (Special Rapporteur)</li>
+      <li>Proposes two specific outcomes the delegate wants in the resolution</li>
+      <li>Uses formal, third-person language throughout</li>
+      <li>Ends with a proper yield to the Chair</li>
+    </ul>
+  </div>
+</div>
+ 
+<div class="ch-div"></div>
+ 
+<!-- ═══ 05: DRAFT RESOLUTION ═══ -->
+<div class="section" id="resolution">
+  <div class="section-header">
+    <div class="section-num">Section 06</div>
+    <h1 class="section-title">Writing a Draft Resolution</h1>
+    <p class="section-lead">The resolution is the final product of your committee's work. Understanding how it's structured is essential — you'll be contributing to one during lobbying.</p>
+  </div>
+ 
+  <p>A <strong>resolution</strong> is a formal document produced by the committee that outlines the problem, its context, and the specific actions the international community agrees to take. Passing a resolution is the goal of every standard UN committee at HypatiaMUN.</p>
+ 
+  <p>You should arrive at the conference with a <strong>draft resolution</strong> already prepared — your vision of what the final document should look like. During lobbying, you will work with other delegates to merge ideas and build a coalition around a shared draft.</p>
+ 
+  <h2>Structure of a Resolution</h2>
+ 
+  <h3>Part 1 — The Heading</h3>
+  <ul class="blist">
+    <li><strong>FORUM:</strong> The name of your committee (e.g., ECOSOC)</li>
+    <li><strong>QUESTION OF:</strong> The topic being addressed</li>
+    <li><strong>SUBMITTED BY:</strong> Your country (or countries, if co-submitting)</li>
+  </ul>
+ 
+  <h3>Part 2 — Preambulatory Clauses</h3>
+  <p>These clauses form the <em>context section</em> of the resolution. They explain why the issue matters, reference past international actions, and establish the factual and legal basis for the operative clauses that follow. <strong>Each preambulatory clause ends with a comma.</strong> They begin with specific participial phrases (listed below).</p>
+  <p>Preambulatory clauses cannot be amended during debate — they set the scene, not the action.</p>
+ 
+  <h3>Part 3 — Operative Clauses</h3>
+  <p>These are the substance of the resolution. They describe the specific actions the committee is recommending or calling for. <strong>Each operative clause is numbered, ends with a semicolon, and the final one ends with a period.</strong> They begin with action verbs (listed below).</p>
+ 
+  <div class="box box-red">
+    <div class="box-label">Important Restriction</div>
+    <p>Resolutions must <strong>not</strong> include specific financial amounts (e.g., "allocating $5 million"). They may refer to financial mechanisms or funding sources in general terms only. Also note: operative clauses marked with an asterisk (*) — such as <em>Decides</em>, <em>Demands</em>, and <em>Condemns</em> — may only be used by the UN Security Council, not by regular committees at HypatiaMUN.</p>
+  </div>
+ 
+  <h2>Clause Starting Words</h2>
+  <div class="clause-grid">
+    <div class="clause-box">
+      <div class="clause-box-title">Preambulatory Clause Starters</div>
+      <div class="clause-word">Acknowledging</div>
+      <div class="clause-word">Affirming</div>
+      <div class="clause-word">Alarmed by</div>
+      <div class="clause-word">Approving</div>
+      <div class="clause-word">Aware of</div>
+      <div class="clause-word">Bearing in mind</div>
+      <div class="clause-word">Believing</div>
+      <div class="clause-word">Confident</div>
+      <div class="clause-word">Congratulating</div>
+      <div class="clause-word">Contemplating</div>
+      <div class="clause-word">Convinced</div>
+      <div class="clause-word">Declaring</div>
+      <div class="clause-word">Deeply concerned</div>
+      <div class="clause-word">Deeply conscious</div>
+      <div class="clause-word">Deeply disturbed</div>
+      <div class="clause-word">Deeply regretting</div>
+      <div class="clause-word">Desiring</div>
+      <div class="clause-word">Emphasising</div>
+      <div class="clause-word">Expecting</div>
+      <div class="clause-word">Expressing its appreciation</div>
+      <div class="clause-word">Expressing its satisfaction</div>
+      <div class="clause-word">Fulfilling</div>
+      <div class="clause-word">Fully aware</div>
+      <div class="clause-word">Further deploring</div>
+      <div class="clause-word">Further recalling</div>
+      <div class="clause-word">Guided by</div>
+      <div class="clause-word">Having adopted</div>
+      <div class="clause-word">Having considered</div>
+      <div class="clause-word">Having devoted attention</div>
+      <div class="clause-word">Having examined</div>
+      <div class="clause-word">Having received</div>
+      <div class="clause-word">Keeping in mind</div>
+      <div class="clause-word">Noting with appreciation</div>
+      <div class="clause-word">Noting with deep concern</div>
+      <div class="clause-word">Noting with regret</div>
+      <div class="clause-word">Noting with satisfaction</div>
+      <div class="clause-word">Noting further</div>
+      <div class="clause-word">Observing</div>
+      <div class="clause-word">Pointing out</div>
+      <div class="clause-word">Reaffirming</div>
+      <div class="clause-word">Realising</div>
+      <div class="clause-word">Recalling</div>
+      <div class="clause-word">Recognising</div>
+      <div class="clause-word">Referring</div>
+      <div class="clause-word">Seeking</div>
+      <div class="clause-word">Taking into consideration</div>
+      <div class="clause-word">Taking note</div>
+      <div class="clause-word">Viewing with appreciation</div>
+      <div class="clause-word">Welcoming</div>
+    </div>
+    <div class="clause-box">
+      <div class="clause-box-title">Operative Clause Starters</div>
+      <div class="clause-word">Accepts</div>
+      <div class="clause-word">Affirms</div>
+      <div class="clause-word">Approves</div>
+      <div class="clause-word">Asks</div>
+      <div class="clause-word">Authorises</div>
+      <div class="clause-word">Calls for</div>
+      <div class="clause-word">Calls upon</div>
+      <div class="clause-word">Condemns</div>
+      <div class="clause-word">Confirms</div>
+      <div class="clause-word">Decides</div>
+      <div class="clause-word">Declares accordingly</div>
+      <div class="clause-word">Demands</div>
+      <div class="clause-word">Draws the attention</div>
+      <div class="clause-word">Deplores</div>
+      <div class="clause-word">Designates</div>
+      <div class="clause-word">Encourages</div>
+      <div class="clause-word">Endorses</div>
+      <div class="clause-word">Emphasises</div>
+      <div class="clause-word">Expressing its appreciation</div>
+      <div class="clause-word">Expressing its hope</div>
+      <div class="clause-word">Expressing its satisfaction</div>
+      <div class="clause-word">Further invites</div>
+      <div class="clause-word">Further proclaims</div>
+      <div class="clause-word">Further recommends</div>
+      <div class="clause-word">Further requests</div>
+      <div class="clause-word">Has resolved</div>
+      <div class="clause-word">Hopes</div>
+      <div class="clause-word">Invites</div>
+      <div class="clause-word">Notes</div>
+      <div class="clause-word">Proclaims</div>
+      <div class="clause-word">Proposes</div>
+      <div class="clause-word">Reaffirms</div>
+      <div class="clause-word">Recommends</div>
+      <div class="clause-word">Regrets</div>
+      <div class="clause-word">Requests</div>
+      <div class="clause-word">Seeks</div>
+      <div class="clause-word">Solemnly affirms</div>
+      <div class="clause-word">Strongly condemns</div>
+      <div class="clause-word">Supports</div>
+      <div class="clause-word">Suggests</div>
+      <div class="clause-word">Takes note of</div>
+      <div class="clause-word">Transmits</div>
+      <div class="clause-word">Trusts</div>
+      <div class="clause-word">Urges</div>
+    </div>
+  </div>
+ 
+  <h2>Sample Resolution (Excerpt)</h2>
+ 
+  <div class="resolution-block">
+    <div class="resolution-header">Sample Draft Resolution — HypatiaMUN 2027</div>
+    <div class="resolution-body">
+      <div class="resolution-meta">
+        <p><span>FORUM:</span>SOCHUM — Social, Humanitarian and Cultural Committee</p>
+        <p><span>QUESTION OF:</span>Freedom of Thought and Academic Inquiry: Protecting Intellectual Rights in a Polarized World</p>
+        <p><span>SUBMITTED BY:</span>Germany, Sweden, Canada, South Korea</p>
+      </div>
+      <div class="resolution-clauses">
+        <p class="preamb"><em>Reaffirming</em> the right to freedom of thought, conscience, and expression as enshrined in Article 19 of the Universal Declaration of Human Rights,</p>
+        <p class="preamb"><em>Deeply concerned</em> by the increasing pattern of state-sponsored interference in academic institutions across multiple regions, including the dismissal of faculty, the closure of universities, and the criminalisation of research,</p>
+        <p class="preamb"><em>Recalling</em> UNESCO's 1997 Recommendation on the Status of Higher-Education Teaching Personnel, which affirms the principle of academic freedom as a universal standard,</p>
+        <br>
+        <p class="operative" data-n="1"><em>Urges</em> all member states to review national legislation that may enable interference in academic institutions and to align such legislation with international human rights standards;</p>
+        <p class="operative" data-n="2"><em>Calls upon</em> the United Nations Educational, Scientific and Cultural Organization (UNESCO) to establish a public registry of documented cases of academic freedom violations, updated annually;</p>
+        <p class="operative" data-n="3"><em>Recommends</em> the creation of an international scholars-at-risk support network, facilitated through existing UN mechanisms, to provide temporary refuge and continued research capacity to persecuted academics;</p>
+        <p class="operative" data-n="4"><em>Encourages</em> member states to develop bilateral agreements for the mutual recognition of academic credentials and to facilitate the transfer of at-risk scholars across borders.</p>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="box box-gold">
+    <div class="box-label">A note on signatures</div>
+    <p>A Draft Resolution needs signatures from at least <strong>one-third of the committee's members</strong> to be formally introduced — these include a <strong>Main Submitter</strong> (the primary author) and <strong>Co-Submitters</strong> (supporters). You can only sign one resolution per topic. Co-Submitters are not obligated to vote in favour when the vote comes — they are simply supporting the resolution being debated.</p>
+  </div>
+</div>
+ 
+<div class="ch-div"></div>
+ 
+<!-- ═══ 06: CONFERENCE FLOW ═══ -->
+<div class="section" id="conference-flow">
+  <div class="section-header">
+    <div class="section-num">Section 07</div>
+    <h1 class="section-title">How the Conference Works</h1>
+    <p class="section-lead">From the moment the first session opens to the final vote on Sunday. Here is the full arc of what happens.</p>
+  </div>
+ 
+  <p>HypatiaMUN runs across four days — Thursday evening through Sunday afternoon. To get a deeper understadning see the analytical schedule in Hypatia MUN website</p>
+ 
+  <div class="phase-list">
+    <div class="phase"><div class="phase-letter">1</div><div class="phase-content"><div class="phase-name">Thursday Evening — Opening Ceremony</div><p class="phase-desc">Registration. Opening ceremony : welcome speeches, guest speakers, the choir, and ambassador speeches from pre-selected delegations. This is ceremonial — it sets the tone. Committees do not meet.</p></div></div>
+    <div class="phase"><div class="phase-letter">2</div><div class="phase-content"><div class="phase-name">Friday — First Committee Sessions</div><p class="phase-desc">All committees open. Delegates deliver Policy Statements (General Speakers' List), begin substantive debate, and start the first Moderated Caucuses. Lobbying and Working Paper drafting begin by the afternoon sessions.</p></div></div>
+    <div class="phase"><div class="phase-letter">3</div><div class="phase-content"><div class="phase-name">Saturday — Main Work</div><p class="phase-desc">The most intense day. Committees continue debate. The HCC enters its Crisis phase. NATO activates Crisis mode. Standard committees move toward finalizing Draft Resolutions and voting. The Saturday evening social event follows the Funny Awards.</p></div></div>
+    <div class="phase"><div class="phase-letter">4</div><div class="phase-content"><div class="phase-name">Sunday — General Assembly & Closing</div><p class="phase-desc">All delegates convene for the plenary General Assembly session (9:30 AM – 2:00 PM). This is the conference's climax — all committee themes converge in one room. The Closing Ceremony follows with awards, speeches, and the flag parade.</p></div></div>
+  </div>
+ 
+  <h2>Session Structure — What Happens Inside a Committee</h2>
+  <p>Every committee session follows a predictable structure. Knowing this in advance means you're never confused about what stage you're in.</p>
+ 
+  <ol class="steps">
+    <li><div class="step-body"><h4>Roll Call</h4><p>The Co-Chair reads country names alphabetically. You respond "Present" or "Present and Voting." If you say "Present and Voting," you cannot abstain during substantive votes — only Yes or No. Once more than half the committee is present, quorum is established and the session can begin.</p></div></li>
+    <li><div class="step-body"><h4>Setting the Agenda (if two topics)</h4><p>A delegate motions to discuss one topic first. Two delegates speak in favour, two against (30 seconds each). The committee votes. Simple majority, no abstentions.</p></div></li>
+    <li><div class="step-body"><h4>General Speakers' List — Policy Statements</h4><p>The Chair opens the General Speakers' List (GSL). Delegates raise their placards to be added. Each delivers their Policy Statement — 60 to 90 seconds. This is the formal, opening statement of your country's position. It is not yet debate.</p></div></li>
+    <li><div class="step-body"><h4>Substantive Debate — Caucuses</h4><p>The real debate happens through a combination of Moderated Caucuses (focused, Chair-controlled discussion on a sub-topic) and Unmoderated Caucuses (free movement, lobbying, paper-writing). See Sections 08 and 09 for detail.</p></div></li>
+    <li><div class="step-body"><h4>Draft Resolution — Introduction & Debate</h4><p>Once a Draft Resolution has enough signatures, it is formally introduced. The Main Submitter reads the operative clauses and delivers an opening speech. Open debate follows. Other delegates speak for or against.</p></div></li>
+    <li><div class="step-body"><h4>Amendments</h4><p>Delegates may propose changes to the Draft Resolution during debate. See Section 11 for how amendments work.</p></div></li>
+    <li><div class="step-body"><h4>Voting</h4><p>The committee votes on the resolution. Delegates raise their placards: in favour, against, or abstain. A simple majority passes it. See Section 11 for full voting procedure.</p></div></li>
+  </ol>
+</div>
+ 
+<div class="ch-div"></div>
+ 
+<!-- ═══ 07: LOBBYING ═══ -->
+<div class="section" id="lobbying">
+  <div class="section-header">
+    <div class="section-num">Section 08</div>
+    <h1 class="section-title">Lobbying — The Heart of MUN</h1>
+    <p class="section-lead">This is where resolutions are actually written. Most delegates underestimate how important this phase is.</p>
+  </div>
+ 
+  <p>Lobbying is the informal phase of MUN — it happens during <strong>Unmoderated Caucuses</strong>, when delegates leave their seats and move around the room freely. It is called "lobbying" because this is when you actively advocate for your ideas, recruit allies, and negotiate the content of Working Papers and Draft Resolutions.</p>
+ 
+  <p>Many delegates spend too much time giving speeches and not enough time lobbying. That is a mistake. <strong>The resolution is written during lobbying — not during formal debate.</strong> If your ideas aren't on paper before debate starts, they won't make it into the final document.</p>
+ 
+  <h2>What You Do During Lobbying</h2>
+  <ul class="blist">
+    <li><strong>Present your policy positions</strong> to other delegates — explain what your country wants and why</li>
+    <li><strong>Find allies</strong> — countries that share your position, even partially</li>
+    <li><strong>Negotiate with opponents</strong> — understand their position; find language that both sides can accept</li>
+    <li><strong>Draft Working Papers</strong> — write your proposed clauses in the correct format</li>
+    <li><strong>Collect signatures</strong> — you need at least 1/3 of the committee to formally introduce your Draft Resolution</li>
+    <li><strong>Merge papers</strong> — if another group has a similar resolution, consider combining into a stronger, broader document</li>
+  </ul>
+ 
+  <div class="box box-gold">
+    <div class="box-label">The goal</div>
+    <p>Ideally, you want to be the <strong>Main Submitter</strong> of a Draft Resolution — the lead author. This means your ideas shaped the document, and you are the one who introduces it to the full committee. But even if you're a Co-Submitter, you still played a role in crafting the resolution — and that counts for your performance evaluation.</p>
+  </div>
+ 
+  <h2>Practical Lobbying Tips</h2>
+  <div class="two-col">
+    <div class="card"><div class="card-label">Start early</div><div class="card-body">Don't wait until Unmoderated Caucus to find allies. During breaks and the GSL, observe which delegates seem to share your position — approach them as soon as lobbying opens.</div></div>
+    <div class="card"><div class="card-label">Have your clauses ready</div><div class="card-body">Come to lobbying with 3–5 operative clauses already written (from your preparation). You can't contribute effectively if you're writing from scratch in real time.</div></div>
+    <div class="card"><div class="card-label">Listen before you pitch</div><div class="card-body">Ask delegates what their country wants before presenting your own ideas. You'll learn who your natural allies are, and you'll understand what compromises are possible.</div></div>
+    <div class="card"><div class="card-label">Be willing to compromise</div><div class="card-body">You will not get every clause you want. A resolution that passes with broad support and includes 3 of your ideas is more valuable than a resolution that fails because you wouldn't budge on the 4th.</div></div>
+  </div>
+ 
+  <h2>Submitting Your Draft Resolution</h2>
+  <p>Once your group has a finished Working Paper with enough signatures, it must be formatted according to the official resolution template (see Section 06) and submitted to the Co-Chair for review. The Approval Panel checks formatting, grammar, and spelling. Once approved, it becomes a formal Draft Resolution and is ready for debate. The Main Submitter does not participate in the approval process.</p>
+ 
+  <div class="box box-blue">
+    <div class="box-label">One resolution per delegate per topic</div>
+    <p>Each delegate may sign only one resolution per topic. Choose carefully — your signature signals your country's support for that document being debated. You are not obligated to vote for it at the end, but you are indicating that you consider it worthy of the committee's time.</p>
+  </div>
+</div>
+ 
+<div class="ch-div"></div>
+ 
+<!-- ═══ 08: DEBATE ═══ -->
+<div class="section" id="debate">
+  <div class="section-header">
+    <div class="section-num">Section 09</div>
+    <h1 class="section-title">Formal Debate</h1>
+    <p class="section-lead">Once lobbying is done and Draft Resolutions are submitted, formal debate begins. Here's how it works.</p>
+  </div>
+ 
+  <p>Formal debate is the stage where Draft Resolutions are officially presented and discussed. Unlike lobbying — which is informal and free-moving — debate is structured and controlled by the Chair. Delegates speak in turn, for a set time, from their seats.</p>
+ 
+  <h2>Two Types of Debate at HypatiaMUN</h2>
+  <div class="two-col">
+    <div class="card"><div class="card-label">Open Debate</div><div class="card-title">Used for Resolutions</div><div class="card-body">Any delegate, once recognized by the Chair, may speak either in favour of or against the resolution as a whole. Debate is open — speakers are not assigned to "for" or "against" blocks. The committee hears a range of views.</div></div>
+    <div class="card"><div class="card-label">Closed Debate</div><div class="card-title">Used for Amendments</div><div class="card-body">When an amendment is being discussed, time is divided equally between speakers for the amendment and speakers against it. Each side has a fixed number of speakers and a fixed time. This ensures balanced representation of views on the specific change being proposed.</div></div>
+  </div>
+ 
+  <h2>How a Debate Session Opens</h2>
+  <ol class="steps">
+    <li><div class="step-body"><h4>Chair announces the resolution</h4><p>The Chair declares that debate on the first Draft Resolution is open and announces any time constraints.</p></div></li>
+    <li><div class="step-body"><h4>Main Submitter reads operative clauses</h4><p>The Main Submitter reads all the operative clauses aloud — clearly and slowly — so every delegate in the room can hear the full content of what they're being asked to debate.</p></div></li>
+    <li><div class="step-body"><h4>Main Submitter delivers opening speech</h4><p>The Main Submitter then delivers a speech in favour of the resolution, explaining why the committee should support it. This is the most important speech in the debate — it sets the terms of discussion.</p></div></li>
+    <li><div class="step-body"><h4>Open floor</h4><p>Other delegates may now request the floor to speak in favour or against. The Chair recognizes them in order. Each speech is followed by an optional yield (to questions, to another delegate, or to the Chair).</p></div></li>
+  </ol>
+ 
+  <h2>Yielding Your Time</h2>
+  <p>After speaking, you have three options for your remaining time:</p>
+  <ul class="blist">
+    <li><strong>Yield to questions</strong> — other delegates may ask you up to two questions about your speech</li>
+    <li><strong>Yield to another delegate</strong> — name a specific delegate who may then use your remaining time to speak</li>
+    <li><strong>Yield to the Chair</strong> — your remaining time returns to the Chair; the next speaker is recognized</li>
+  </ul>
+ 
+  <div class="box box-gold">
+    <div class="box-label">Being strategic about debate</div>
+    <p>If you are the Main Submitter, your opening speech should be your strongest — make the case for the resolution clearly and compellingly. If you're speaking in support, reference specific operative clauses and explain why they're effective. If you're speaking against, be specific: which clause do you object to and why? Vague opposition ("this resolution doesn't go far enough") is weak. Targeted criticism ("Operative clause 3 fails to address enforcement mechanisms") is much more effective — and is more likely to lead to a productive amendment.</p>
+  </div>
+</div>
+ 
+<div class="ch-div"></div>
+ 
+<!-- ═══ 09: RULES OF PROCEDURE ═══ -->
+<div class="section" id="rop">
+  <div class="section-header">
+    <div class="section-num">Section 10</div>
+    <h1 class="section-title">Rules of Procedure</h1>
+    <p class="section-lead">The framework that keeps debate structured, fair, and productive. You don't need to memorize all of this before the conference — but you should be familiar with it.</p>
+  </div>
+ 
+  <p>Rules of Procedure (RoP) are the set of formal rules that govern how a committee session is run. They define how delegates speak, how motions are made, what kinds of interruptions are allowed, and how decisions are made. The Chair enforces the RoP — their rulings on procedural questions are final unless challenged on a Point of Order.</p>
+ 
+  <h2>Getting Recognized — How to Speak</h2>
+  <p>You cannot simply start speaking. Every time you want to address the committee, you must be <strong>recognized by the Chair</strong>. To be recognized:</p>
+  <ul class="blist">
+    <li>Raise your country nameplate/placard when the Chair asks for additions to the speakers' list</li>
+    <li>Wait to be called — stand or remain seated depending on your committee's convention</li>
+    <li>Begin speaking only after the Chair says your country's name</li>
+  </ul>
+ 
+  <h2>Points — When You Interrupt (or Request Clarification)</h2>
+  <p>A <strong>Point</strong> is a formal request from a delegate addressed directly to the Chair. Some Points can interrupt a speaker; most cannot.</p>
+ 
+  <table class="ptable">
+    <thead>
+      <tr><th>Point</th><th>When to Use It</th><th>Can Interrupt?</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Point of Personal Privilege</strong></td>
+        <td>When something physical is preventing you from participating — you cannot hear the speaker, the room is too hot, you need to use the facilities. This is <em>not</em> for procedural objections.</td>
+        <td><span class="badge-yes">YES</span></td>
+      </tr>
+      <tr>
+        <td><strong>Point of Order</strong></td>
+        <td>When you believe the Chair has made an error in applying the Rules — for example, allowing a motion that should not be in order. The Chair rules on it immediately. You may not use a Point of Order to comment on substance.</td>
+        <td><span class="badge-no">No</span></td>
+      </tr>
+      <tr>
+        <td><strong>Point of Parliamentary Inquiry</strong></td>
+        <td>When you have a question about the procedure itself — "What would happen if we were to motion for…?" — and need the Chair to clarify. This is for genuine procedural questions, not for making substantive arguments.</td>
+        <td><span class="badge-no">No</span></td>
+      </tr>
+      <tr>
+        <td><strong>Right of Reply</strong></td>
+        <td>When another delegate's speech has directly attacked your country's dignity, sovereignty, or reputation — not just disagreed with your policy. This is at the Chair's discretion and should not be overused. It is not a general right to respond to any criticism.</td>
+        <td><span class="badge-no">No</span></td>
+      </tr>
+    </tbody>
+  </table>
+ 
+  <h2>Motions — How to Move the Committee Forward</h2>
+  <p>A <strong>Motion</strong> is a formal proposal to change the status of the committee — to enter a different mode, end a session, or make a procedural decision. All motions require a second from another delegate, and most require a vote.</p>
+ 
+  <table class="ptable">
+    <thead>
+      <tr><th>Motion</th><th>What It Does</th><th>Vote Required</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Motion for a Moderated Caucus</strong></td>
+        <td>Moves the committee into a focused, Chair-controlled discussion on a specific sub-topic. The delegate proposing it must specify the total time and the speaking time per delegate (e.g., "20 minutes total, 30 seconds per speaker").</td>
+        <td>Simple Majority</td>
+      </tr>
+      <tr>
+        <td><strong>Motion for an Unmoderated Caucus</strong></td>
+        <td>Suspends formal procedure and allows delegates to move freely around the room for lobbying, drafting, and negotiation. The delegate proposing it must specify the time limit.</td>
+        <td>Simple Majority</td>
+      </tr>
+      <tr>
+        <td><strong>Motion to Close Debate</strong></td>
+        <td>Moves the committee directly to voting on the resolution currently on the floor. Skips any remaining debate time. Requires a higher threshold because it cuts off discussion.</td>
+        <td>2/3 Majority</td>
+      </tr>
+      <tr>
+        <td><strong>Motion to Table the Topic</strong></td>
+        <td>Pauses discussion of the current topic and moves to the next one. Used if the committee agrees that enough has been said on the current topic for now.</td>
+        <td>Simple Majority</td>
+      </tr>
+      <tr>
+        <td><strong>Motion to Extend Debate Time</strong></td>
+        <td>Requests additional debate time on the current resolution. Proposed when the committee feels more discussion is needed before voting.</td>
+        <td>Simple Majority</td>
+      </tr>
+      <tr>
+        <td><strong>Motion to Adjourn the Meeting</strong></td>
+        <td>Ends the committee session for the day. Usually proposed by the Chair — but delegates can raise it too.</td>
+        <td>Simple Majority</td>
+      </tr>
+    </tbody>
+  </table>
+ 
+    </div>
+</div>
+ 
+<div class="ch-div"></div>
+ 
+<!-- ═══ 11: AMENDMENTS & VOTING ═══ -->
+<div class="section" id="amendments">
+  <div class="section-header">
+    <div class="section-num">Section 11</div>
+    <h1 class="section-title">Amendments & Voting</h1>
+    <p class="section-lead">How to change a resolution you disagree with — and how the final vote works.</p>
+  </div>
+ 
+  <h2>What Is an Amendment?</h2>
+  <p>An amendment is a written proposal to <strong>add, remove, or modify an operative clause</strong> in a Draft Resolution currently under debate. Amendments exist to build broader consensus — to make the resolution more acceptable to delegates who currently oppose it or have reservations about specific clauses.</p>
+ 
+  <p><strong>Important:</strong> Preambulatory clauses cannot be amended. Only operative clauses are open to amendment during debate.</p>
+ 
+  <h2>Two Types of Amendments</h2>
+  <div class="two-col">
+    <div class="card"><div class="card-label">Friendly Amendment</div><div class="card-title">Agreed by all sponsors</div><div class="card-body">If <em>every</em> sponsor of the Draft Resolution agrees to the proposed change, it is a Friendly Amendment. It is incorporated automatically — no debate, no vote. The Chair reads it aloud, confirms sponsor agreement, and it becomes part of the resolution.</div></div>
+    <div class="card"><div class="card-label">Unfriendly Amendment</div><div class="card-title">Contested — requires a vote</div><div class="card-body">If any sponsor objects to the proposed change, it is an Unfriendly Amendment. The committee enters Closed Debate: speakers for and against the amendment each get equal time. After debate, the committee votes. Simple majority passes it.</div></div>
+  </div>
+ 
+  <h2>How to Submit an Amendment</h2>
+  <ol class="steps">
+    <li><div class="step-body"><h4>Write it out</h4><p>Clearly specify which operative clause you are amending and exactly what the new text should say. Vague amendments are rejected by the Chair.</p></div></li>
+    <li><div class="step-body"><h4>Submit to the Co-Chair</h4><p>Hand (or digitally send) the written amendment to the Co-Chair for review. They check that it is properly formatted and refers to a valid operative clause.</p></div></li>
+    <li><div class="step-body"><h4>Chair reads it aloud</h4><p>The Chair reads the amendment clearly to the full committee so every delegate can note the proposed change.</p></div></li>
+    <li><div class="step-body"><h4>Debate or automatic adoption</h4><p>If Friendly: adopted immediately. If Unfriendly: Closed Debate begins, followed by a vote.</p></div></li>
+  </ol>
+ 
+  <h2>Voting on the Resolution</h2>
+  <p>After debate (and any amendments) on a Draft Resolution are complete, the committee moves into <strong>Voting Procedure</strong>. During this phase:</p>
+  <ul class="blist">
+    <li>No new motions may be raised. No new speeches. No Points (except Personal Privilege).</li>
+    <li>The Chair calls each country's name. Delegates respond by raising their placard to indicate their vote.</li>
+    <li>Options: <strong>In Favour</strong>, <strong>Against</strong>, or <strong>Abstain</strong></li>
+    <li>Delegates who declared "Present and Voting" at Roll Call <em>cannot abstain</em> — they must vote Yes or No</li>
+    <li>A <strong>Simple Majority</strong> (more than half of votes cast, not counting abstentions) passes the resolution</li>
+  </ul>
+ 
+  <div class="box box-green">
+    <div class="box-label">After the vote</div>
+    <p>If the resolution <strong>passes</strong>: it becomes the committee's official position and is recorded as an adopted resolution. If it <strong>fails</strong>: it is rejected and the committee moves on to the next Draft Resolution. Either way, the committee continues until all submitted Draft Resolutions have been voted on.</p>
+  </div>
+</div>
+ 
+<div class="ch-div"></div>
+ 
+<!-- ═══ 11: SPEECHES ═══ -->
+<div class="section" id="speeches">
+  <div class="section-header">
+    <div class="section-num">Section 12</div>
+    <h1 class="section-title">How to Give Good Speeches</h1>
+    <p class="section-lead">Speaking in committee is a skill. Here's what separates effective MUN speeches from forgettable ones.</p>
+  </div>
+ 
+  <p>Every speech you give in committee is an opportunity — to advance your country's position, to persuade other delegates, and to demonstrate that you've done your research. Most delegates either waste this opportunity (by being vague) or underuse it (by being too brief). Here's how to do it well.</p>
+ 
+  <h2>Before You Speak</h2>
+  <ul class="blist">
+    <li><strong>Know your point</strong> — what is the one thing you want this speech to communicate? State it first.</li>
+    <li><strong>Have a specific example or reference ready</strong> — a treaty, a statistic, a real event that supports your argument</li>
+    <li><strong>Know your time limit</strong> — structure your speech around it. Don't improvise your way to the end.</li>
+  </ul>
+ 
+  <h2>While You Speak</h2>
+  <div class="two-col">
+    <div class="card"><div class="card-label">Body</div><div class="card-title">Stand tall, breathe, make eye contact</div><div class="card-body">Don't look at your notes the entire time. Look up. Make eye contact with other delegates — you are speaking to them, not to the paper. Good posture projects confidence even when you don't feel confident.</div></div>
+    <div class="card"><div class="card-label">Voice</div><div class="card-title">Speak slowly and clearly</div><div class="card-body">Nerves make people speed up. Make a conscious effort to slow down. Pause between your main points — a pause feels much shorter from where you're standing than from where the audience sits.</div></div>
+    <div class="card"><div class="card-label">Language</div><div class="card-title">Formal, third person, MUN convention</div><div class="card-body">"The delegation of [Country] strongly supports…" — always. Never "I think" or "we should." You are a country representative speaking on behalf of a sovereign state.</div></div>
+    <div class="card"><div class="card-label">Structure</div><div class="card-title">Opening · Main Point · Conclusion · Yield</div><div class="card-body">For a 60-second speech: 5–8 seconds greeting, 40–45 seconds content with a clear main point, 5–8 seconds conclusion, then yield. Don't try to make five points in 60 seconds — make one, well.</div></div>
+  </div>
+ 
+  <h2>MUN Language Guide</h2>
+  <div class="do-dont">
+    <div class="do-block">
+      <div class="do-label">✓ Say This</div>
+      <ul class="blist">
+        <li>"The delegation of [Country] believes…"</li>
+        <li>"[Country] strongly supports the adoption of…"</li>
+        <li>"Honourable Chair, Distinguished Delegates…"</li>
+        <li>"We yield the floor to the Honourable Chair"</li>
+        <li>"The delegation wishes to draw attention to…"</li>
+        <li>"[Country] respectfully disagrees with…"</li>
+      </ul>
+    </div>
+    <div class="dont-block">
+      <div class="dont-label">✗ Avoid This</div>
+      <ul class="blist">
+        <li>"I think…" or "I believe…"</li>
+        <li>"In my opinion…"</li>
+        <li>"We all need to…" (speaking for others)</li>
+        <li>"Obviously…" (dismissive of other views)</li>
+        <li>Starting without the formal greeting</li>
+        <li>Ending without a yield</li>
+      </ul>
+    </div>
+  </div>
+ 
+  <h2>The Structure of a 90-Second Speech</h2>
+  <div class="phase-list">
+    <div class="phase"><div class="phase-letter" style="background:#2a3f5f;font-size:14px;width:70px;line-height:1.3;text-align:center;padding:0 4px">5–8 sec</div><div class="phase-content"><div class="phase-name">Formal Opening</div><p class="phase-desc">"Honourable Chair, Distinguished Delegates, the delegation of [Country] takes the floor to address the matter of…"</p></div></div>
+    <div class="phase"><div class="phase-letter" style="background:#2a3f5f;font-size:14px;width:70px;line-height:1.3;text-align:center;padding:0 4px">50–60 sec</div><div class="phase-content"><div class="phase-name">Main Argument</div><p class="phase-desc">State your country's position. Support it with one or two specific references (a treaty, a statistic, a historical example). Propose or oppose a specific element of the resolution being debated.</p></div></div>
+    <div class="phase"><div class="phase-letter" style="background:#2a3f5f;font-size:14px;width:70px;line-height:1.3;text-align:center;padding:0 4px">10–15 sec</div><div class="phase-content"><div class="phase-name">Conclusion & Yield</div><p class="phase-desc">"For these reasons, the delegation of [Country] urges this committee to [support / oppose / amend] the resolution as presented. Thank you. We yield the floor to the Chairs."</p></div></div>
+  </div>
+</div>
+ 
+<div class="ch-div"></div>
+ 
+<!-- ═══ 12: TIPS ═══ -->
+<div class="section" id="tips">
+  <div class="section-header">
+    <div class="section-num">Section 13</div>
+    <h1 class="section-title">Tips, Tricks & Common Mistakes</h1>
+    <p class="section-lead">What experienced MUN delegates know that first-timers usually learn the hard way.</p>
+  </div>
+ 
+  <h2>Things That Actually Matter for Awards</h2>
+  <p>Chairs evaluate performance throughout the entire conference — not just during formal speeches. Here is what they are actually looking for:</p>
+  <ul class="blist">
+    <li><strong>Quality of research</strong> — do your speeches reference real policy, real events, real frameworks? Or are they generic?</li>
+    <li><strong>Consistency with your country's position</strong> — are you arguing what your country actually believes, or inventing positions?</li>
+    <li><strong>Active participation</strong> — speaking regularly throughout sessions, not just in the first hour</li>
+    <li><strong>Diplomatic skill</strong> — how well do you work with delegates you disagree with?</li>
+    <li><strong>Contribution to the resolution</strong> — did your ideas make it into the final document?</li>
+    <li><strong>Leadership in lobbying</strong> — did you initiate coalition-building or just follow others?</li>
+  </ul>
+ 
+  <h2>Common Mistakes — And How to Avoid Them</h2>
+  <div class="do-dont">
+    <div class="do-block">
+      <div class="do-label">What Works</div>
+      <ul class="blist">
+        <li>Arriving prepared with specific clause ideas</li>
+        <li>Engaging with delegates who disagree with you</li>
+        <li>Speaking multiple times across different sessions</li>
+        <li>Being willing to compromise in lobbying</li>
+        <li>Reading your Study Guide before the conference</li>
+        <li>Writing and practicing your opening speech</li>
+        <li>Knowing your country's actual foreign policy</li>
+      </ul>
+    </div>
+    <div class="dont-block">
+      <div class="dont-label">What Doesn't Work</div>
+      <ul class="blist">
+        <li>Spending all your time with friendly delegations</li>
+        <li>Giving speeches without researched content</li>
+        <li>Only speaking once and considering it done</li>
+        <li>Refusing to compromise your drafted clauses at all</li>
+        <li>Relying only on the Study Guide for research</li>
+        <li>Improvising your opening speech</li>
+        <li>Expressing your personal opinion instead of your country's</li>
+      </ul>
+    </div>
+  </div>
+ 
+  <div class="box box-gold">
+    <div class="box-label">The most underrated skill in MUN</div>
+    <p>Listening. Most delegates focus entirely on what they're going to say next. The delegates who make the most impact are the ones who actually listen to what other delegates are arguing — and respond to it directly. If you can walk up to another delegate during lobbying and say "I heard what you said about enforcement mechanisms — here's how our clause actually addresses that," you will build trust and find compromise far more effectively than anyone who just recites their prepared talking points.</p>
+  </div>
+</div>
+ 
+<div class="ch-div"></div>
+ 
+<!-- ═══ 13 CONDUCT ═══ -->
+<div class="section" id="conduct">
+  <div class="section-header">
+    <div class="section-num">Section 14</div>
+    <h1 class="section-title">Conference Conduct & Practical Information</h1>
+    <p class="section-lead">What you need to know before you arrive, and how to behave once you're there.</p>
+  </div>
+ 
+  <h2>Dress Code</h2>
+  <p><strong>Western Business Attire</strong>is required for all committee sessions. This means formal professional clothing — suits, dress shirts, blazers, formal trousers or skirts, and dress shoes. Delegates should dress as they would for a professional business meeting or formal diplomatic event. The Saturday evening social event has no formal dress code requirement.</p>
+ 
+  <h2>What to Bring</h2>
+  <ul class="chklist">
+    <li><strong>Your device</strong> — laptop or tablet strongly preferred (a phone is a fallback, not ideal for document work). This conference is 100% paperless. Your device is your primary tool.</li>
+    <li>Charger and ideally a portable battery — sessions are long and sockets may be limited</li>
+    <li>Your research notes — open in tabs, in a document, or however you prefer to reference them quickly</li>
+    <li>Your policy statement — written and practiced. You will deliver it in the first session.</li>
+    <li>Your draft resolution — written and formatted. You will use it during lobbying.</li>
+    <li>Money for the canteen — delegates pay for their own meals at the school canteen</li>
+    <li>Appropriate clothing for all four days, including the social event on Saturday evening</li>
+  </ul>
+ 
+  <h2>The No-Paper Policy</h2>
+  <div class="box box-red">
+    <div class="box-label">Important — Read This</div>
+    <p>HypatiaMUN is a fully paperless conference. This is a deliberate policy — no resolutions, no study guides, no schedules, and no reference materials will be printed or distributed on paper at any point during the event. <strong>Do not bring a printer. Do not expect handouts.</strong> Every document you need will be available digitally.</p>
+  </div>
+ <h2>The No-AI Policy</h2>
+  <div class="box box-blue">
+    <div class="box-label">Important — Read This</div>
+    <p>HypatiaMUN is a conference with no tolerance for AI ! The usage of Artificial Inteligence during the whole duration of committees being in session will strictly lead the delegate to being </strong>imediately disqualified from the award bestowal.</p>
+  </div>
+
+
+
+
+  <h2>Behaviour in Committee</h2>
+  <ul class="blist">
+    <li>Address the Chair as <strong>"Honourable Chair"</strong> and other delegates as <strong>"Distinguished Delegate"</strong> or <strong>"the delegation of [Country]"</strong></li>
+    <li>You may not leave the committee room during formal debate without first raising a Point of Personal Privilege and obtaining the Chair's permission</li>
+    <li>All devices must be on silent during sessions. Usage should be limited to conference-related work — your committee's documents, research, and notes.</li>
+    <li>Disrespectful behavior toward any delegate, chair, or staff member will result in being asked to leave the session. Repeated violations can result in dismissal from the committee.</li>
+    <li>Disagreement is welcome — it is the point of debate. Disrespect is not.</li>
+  </ul>
+ 
+ <h2>Contact</h2>
+  <p>For any questions before the conference, reach the organizing team at: <strong>hypatiamun.conf@gmail.com</strong></p>
+  <p>We look forward to welcoming you to Melissia in April 2027.</p>
+ 
+  <div class="box box-gold">
+    <div class="box-label">Final Word</div>
+    <p>You are about to spend four days practicing something genuinely difficult: understanding a complex international issue, representing a perspective that might not be your own, and trying to find common ground with people who see the world differently. Hypatia of Alexandria spent her life doing exactly this — and was silenced for it. This conference exists to prove that the opposite is possible: that open, rigorous, respectful dialogue is not a naive ideal but a skill that can be learned. Come prepared. Engage seriously. And remember that the goal is not to win an argument — it is to build something that everyone can live with.</p>
+  </div>
+</div>
+ 
+<!-- ═══ FOOTER ═══ -->
+<div class="footer">
+  <div class="footer-name">HypatiaMUN 2027</div>
+  <div class="footer-meta">Melissia, Greece &nbsp;·&nbsp; April 2027 &nbsp;·&nbsp; hypatiamun.conf@gmail.com &nbsp;·&nbsp; Reclaiming Reason: Navigating a Divided World</div>
+</div>
+ 
+</div><!-- end page-wrap -->
+ 
+<script>
+  const navLinks = document.querySelectorAll('.nav-item');
+  const sections = document.querySelectorAll('[id]');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const a = document.querySelector(`.nav-item[href="#${e.target.id}"]`);
+        if (a) a.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-15% 0px -70% 0px' });
+  sections.forEach(s => obs.observe(s));
+</script>
+ <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HypatiaMUN 2027 — Delegate Manual</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* KEEP ALL YOUR ORIGINAL CSS ABOVE THIS LINE */
+
+/* ================= PRINT PERFECT ================= */
+
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+
+  .sidenav {
+    display: none !important;
+  }
+
+  .page-wrap {
+    margin-left: 0 !important;
+  }
+
+  body {
+    background: white !important;
+  }
+
+  /* COVER */
+  .cover {
+    page-break-after: always;
+  }
+
+  /* LETTER + TOC */
+  .letter-page,
+  .toc-page {
+    page-break-after: always;
+  }
+
+  /* SECTIONS */
+  .section {
+    page-break-before: always;
+    page-break-inside: avoid;
+  }
+
+  .section:first-of-type {
+    page-break-before: auto;
+  }
+
+  /* HEADINGS */
+  h1, h2, h3 {
+    page-break-after: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* TEXT FLOW */
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* BLOCK ELEMENTS */
+  ul, ol, table, .box {
+    page-break-inside: avoid;
+  }
+
+}
+
+</style>
+</head>
+</body>
+</html>
